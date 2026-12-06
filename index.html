@@ -462,7 +462,7 @@ function czObOpen(intro){let o=document.getElementById("czob");if(!o){o=document
 function czObClose(){const o=document.getElementById("czob");o&&o.classList.remove("open");document.documentElement.classList.remove("czlock");try{localStorage.setItem("smudna.ob","1")}catch(e){}}
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-czob]")){czObOpen();return}if(!t.closest("#czob"))return;if(t.closest("[data-czobgo]")){czObIntro=!1;czObRender();return}const dv=t.closest("[data-czdev]");if(dv){czObDev=dv.dataset.czdev;czObRender();return}if(t.closest("[data-czobx]")){czObClose();return}if(t.closest("[data-czobprev]")){czObStep=Math.max(0,czObStep-1);czObRender();return}if(t.closest("[data-czobnext]")){if(czObStep>=2){czObClose();return}czObStep++;czObRender()}});
 (function(){let seen=null;try{seen=localStorage.getItem("smudna.ob")}catch(e){seen="1"}if(!seen)setTimeout(()=>czObOpen(!0),300)})();
-const czVer="6 ธ.ค. 69 · 09:30",czOA="https://line.me/R/oaMessage/%40311nnhpb";
+const czVer="6 ธ.ค. 69 · 10:00",czOA="https://line.me/R/oaMessage/%40311nnhpb";
 function czAid(){let a=null;try{a=localStorage.getItem("smudna.aid")}catch(x){}if(!a){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";a="";const r=new Uint8Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*256);r.forEach(v=>a+=c[v%c.length]);try{localStorage.setItem("smudna.aid",a)}catch(x){}}return a}
 function czDev(){return czEnv.ios?"iPhone":czEnv.android?"Android":"อื่นๆ"}
 function czMon(d){if(!d)return"";const m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],p=String(d).split("-");return p.length<2?"":`${m[+p[1]-1]} ${String(+p[0]+543).slice(-2)}`}
@@ -692,6 +692,19 @@ function czWebSaver(){const mime=n=>/\.pdf$/i.test(n)?"application/pdf":/\.xlsx$
 .czconf i{position:absolute;top:-12px;width:8px;height:14px;border-radius:3px;animation:czcf 1.9s cubic-bezier(.3,.6,.5,1) forwards}
 @keyframes czcf{to{transform:translate(var(--dx),110vh) rotate(var(--r));opacity:.9}}
 @media (prefers-reduced-motion:reduce){.czco *,.czgs,.czbub{animation:none!important}.czconf{display:none}}
+.czemp{text-align:center;padding:28px 18px}.czempi{width:72px;height:72px;margin:0 auto 10px;border-radius:22px;background:var(--soft);color:var(--green);display:grid;place-items:center}.czempi svg{width:36px;height:36px}.czemp h2{margin:0 0 6px;font-size:22px}.czemp p{margin:0 0 16px;color:var(--mute);font-size:16px;line-height:1.5}
+.czst{background:#FFF8E6;border:1.5px solid #F3C969;border-radius:16px;padding:12px 14px;margin:0 0 14px;color:#3A2A00}
+@media (prefers-color-scheme:dark){.czst{background:#2A2412;border-color:#6B5520;color:#F3E3B5}}
+.czsth{font-weight:700;font-size:15px;margin-bottom:8px}
+.czst ol{list-style:none;margin:0 0 8px;padding:0;display:flex;gap:6px}
+.czst li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;text-align:center;opacity:.6}
+.czst li i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid currentColor}
+.czst li.on{opacity:1;font-weight:700}.czst li.on i{background:#1E6F41;border-color:#1E6F41;color:#fff}
+.czst li.ok{opacity:1}.czst li.ok i{background:#8DC63F;border-color:#8DC63F;color:#fff}
+.czst p{margin:0;font-size:15px;line-height:1.5}
+.czpulse{animation:czpl 1.6s ease-in-out infinite}
+@keyframes czpl{0%,100%{box-shadow:0 0 0 0 rgba(30,111,65,.55)}50%{box-shadow:0 0 0 8px rgba(30,111,65,0)}}
+@media (prefers-reduced-motion:reduce){.czpulse{animation:none}}
 </style>
 <script>/* แนะนำการใช้งานแบบสอนตอนทำ — อ่านข้อมูลจาก localStorage เท่านั้น ไม่แก้ข้อมูลนา */
 (function(){
@@ -725,15 +738,29 @@ function coMaybe(){if(LS.get("smudna.co")||cur()!="home"||busy())return;const d=
 /* ---------- 3) คำแนะนำสั้นครั้งแรกของแต่ละเมนู ---------- */
 const TIPS={log:["สมุดงานนา","งานที่จดทั้งหมดอยู่ที่นี่ เรียงตามวัน กดรายการเพื่อดูหรือแก้ไข"],add:["เลือกงานที่ทำ","กดภาพงานที่ทำวันนี้ แล้วกรอกตามจริง ถ่ายรูปแนบได้ด้วย"],album:["อัลบั้มนา","รูปที่ถ่ายตอนจดงานมารวมที่นี่ ใช้เป็นหลักฐานตอนตรวจได้"],summary:["สรุปฤดูนี้","ดูต้นทุนต่อไร่ จุดคุ้มทุน และกำไรตามราคาขาย"]};
 let bub=null;function bubClose(){if(!bub)return;const b=bub;bub=null;b.classList.add("out");setTimeout(()=>b.remove(),260)}
-function tipMaybe(){const v=cur(),T=TIPS[v];if(!T||LS.get("smudna.tip."+v)||busy())return;const a=document.querySelector(`nav.bar a[data-v="${v}"]`);if(!a||!a.offsetParent)return;LS.set("smudna.tip."+v,"1");bubClose();
+function tipMaybe(){const v=cur(),T=TIPS[v];if(!T||LS.get("smudna.tip."+v)||busy())return;{const d=data();if(!(d.plots||[]).length)return}const a=document.querySelector(`nav.bar a[data-v="${v}"]`);if(!a||!a.offsetParent)return;LS.set("smudna.tip."+v,"1");bubClose();
  const r=a.getBoundingClientRect(),b=document.createElement("div");b.className="czbub";b.setAttribute("role","status");b.innerHTML=`<b>${T[0]}</b>${T[1]}`;document.body.append(b);
  const w=b.offsetWidth,cx=r.left+r.width/2,left=Math.max(10,Math.min(innerWidth-w-10,cx-w/2));b.style.left=left+"px";b.style.bottom=(innerHeight-r.top+10)+"px";b.style.setProperty("--ax",(cx-left)+"px");
  bub=b;b.addEventListener("click",bubClose);setTimeout(()=>{bub===b&&bubClose()},7000)}
 
+
+/* ---------- 4) เมนูที่ยังไม่มีข้อมูล: บอกตรง ๆ แทนการแสดงหน้าต้อนรับซ้ำ ---------- */
+const EMP={log:["สมุด","งานที่จดจะเรียงอยู่ที่นี่"],add:["จดงาน","เลือกงานที่ทำในนาแล้วจดได้ที่นี่"],album:["อัลบั้ม","รูปนาที่ถ่ายตอนจดงานจะมารวมที่นี่"],summary:["สรุป","ต้นทุนต่อไร่ กำไร และคาร์บอน จะคำนวณให้ที่นี่"]};
+function emptyTab(){const v=cur(),E=EMP[v],w=document.getElementById("view");if(!E||!w)return;const d=data();if(d.sample||(d.plots||[]).length)return;if(w.querySelector(".czemp")||!w.querySelector(".czmd"))return;
+ w.innerHTML=`<div class="card czemp"><div class="czempi">${(document.querySelector(`nav.bar a[data-v="${v}"] svg`)||{}).outerHTML||""}</div><h2>${E[0]} ยังว่างอยู่</h2><p>${E[1]} หลังจากตั้งแปลงนาของท่านแล้ว</p><button type="button" class="btn hero block" data-czgo="home">ไปตั้งแปลงนา (ไม่ถึง 2 นาที) ›</button><button type="button" class="btn ghost block" data-act="loadSample" style="margin-top:10px">ลองดูด้วยข้อมูลตัวอย่างก่อน</button></div>`}
+
+/* ---------- 5) ตั้งค่าเริ่มต้น 3 ขั้น: บอกว่าอยู่ขั้นไหน ทำอะไรต่อ ---------- */
+function stepBar(n,msg){const L=["ชื่อและภาค","แปลงนา","รอบนา"];return`<div class="czst" role="status"><div class="czsth">ตั้งค่าเริ่มต้น · ขั้นที่ ${n} จาก 3</div><ol>${L.map((x,i)=>`<li class="${i+1<n?"ok":i+1==n?"on":""}"><i>${i+1<n?"✓":i+1}</i>${x}</li>`).join("")}</ol><p>${msg}</p></div>`}
+function setupGuide(){const d=data();if(d.sample)return;const np=!(d.plots||[]).length,ns=!(d.seasons||[]).length;if(!np&&!ns)return;
+ const w=document.getElementById("view");
+ if(location.hash=="#more"&&w&&np&&!w.querySelector(".czst")){const f=w.querySelector("#p_name");if(f){const box=document.createElement("div");box.innerHTML=stepBar(1,"กรอก <b>ชื่อ</b> และกดเลือก <b>ภาค</b> แล้วกดปุ่มสีเขียว <b>บันทึกข้อมูลส่วนตัว</b> ช่องอื่นข้ามไปก่อนได้");w.prepend(box.firstChild);const sv=[...w.querySelectorAll("button")].find(b=>b.textContent.trim()=="บันทึกข้อมูลส่วนตัว");sv&&sv.classList.add("czpulse");scrollTo(0,0)}}
+ const mb=document.getElementById("modalbox"),m=document.getElementById("modal");if(!mb||!m.classList.contains("open")||mb.querySelector(".czst"))return;const h=mb.querySelector("h2");if(!h)return;const t=h.textContent.trim();
+ if(np&&/เพิ่มแปลง/.test(t))h.insertAdjacentHTML("afterend",stepBar(2,"ใส่ <b>ชื่อแปลง</b> กับ <b>พื้นที่ (ไร่)</b> พอ แล้วกด <b>บันทึก</b> ด้านล่าง"));
+ else if(ns&&/สร้างรอบนา/.test(t))h.insertAdjacentHTML("afterend",stepBar(3,"ขั้นสุดท้ายแล้ว เลือก <b>ฤดู</b> ใส่ <b>พันธุ์ข้าว</b> และ <b>วันปลูก</b> แอปจะคิดปฏิทินนาให้ทั้งฤดู แล้วกด <b>บันทึก</b>"))}
 /* ---------- ตัวเชื่อม ---------- */
-let tm=0;function run(){clearTimeout(tm);tm=setTimeout(()=>{gsRender();if(busy()){tm=setTimeout(run,800);return}coMaybe();tipMaybe()},250)}
+let tm=0;function run(){clearTimeout(tm);tm=setTimeout(()=>{gsRender();emptyTab();setupGuide();if(busy()){tm=setTimeout(run,800);return}coMaybe();tipMaybe()},250)}
 const v=document.getElementById("view");v&&new MutationObserver(()=>{if(!v.querySelector(".czgs")||cur()!="home")run()}).observe(v,{childList:true});
-addEventListener("hashchange",()=>{bubClose();run()});addEventListener("load",()=>setTimeout(run,600));
+addEventListener("hashchange",()=>{bubClose();run()});const mbx=document.getElementById("modalbox");mbx&&new MutationObserver(()=>{if(!mbx.querySelector(".czst"))run()}).observe(mbx,{childList:true});addEventListener("load",()=>setTimeout(run,600));
 document.addEventListener("click",e=>{const t=e.target;
  if(t.closest("[data-czgsx]")){LS.set("smudna.gs","done");const c=document.querySelector(".czgs");c&&c.remove();toast("ซ่อนแล้ว ดูวิธีใช้อีกครั้งได้ที่ ของฉัน › ช่วยเหลือ");return}
  if(t.closest("[data-czgo]")){location.hash=t.closest("[data-czgo]").dataset.czgo;return}
