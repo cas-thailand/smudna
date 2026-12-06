@@ -1,5 +1,5 @@
 // สมุดนาข้าว: ให้เปิดแอปได้แม้ไม่มีสัญญาณ (ใช้ไฟล์ล่าสุดที่เคยโหลด) และดึงรุ่นใหม่เมื่อมีเน็ต
-const CACHE = "smudna-v19";
+const CACHE = "smudna-v20";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "html2pdf.bundle.min.js", "hero.webp", "hero-sm.webp", "img/prep.webp", "img/seed.webp", "img/survey.webp", "img/harvest.webp", "img/photo.webp", "img/fert.webp", "img/chem.webp", "img/drone.webp", "img/straw.webp", "img/water.webp", "img/sow.webp", "img/young.webp", "img/welcome.webp", "img/sale.webp", "img/pest.webp", "img/slip.webp", "img/store.webp", "img/hclean.webp", "img/cost.webp"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
