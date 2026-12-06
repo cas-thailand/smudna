@@ -337,16 +337,30 @@ html.czsp-no #czsp{display:none}
 .czin .czinnote svg{width:16px;height:16px;flex:none}
 @media (max-height:700px){.czinph{height:27vh}.czin h2{font-size:24px;margin-top:12px}.czin .czinlead{font-size:16px;margin-bottom:10px}.czinli .czinic{width:40px;height:40px}.czinli span.czint{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.czin *{animation:none!important}}
+html[data-st=prep] #czsp .zbg{background-image:url(img/prep.webp);background-position:45% 50%}
+html[data-st=young] #czsp .zbg{background-image:url(img/young.webp);background-position:50% 60%}
+html[data-st=green] #czsp .zbg{background-image:url(img/drone.webp);background-position:8% 50%}
+html[data-st=harvest] #czsp .zbg{background-image:url(img/harvest.webp);background-position:58% 55%}
+html[data-st=rest] #czsp .zbg{background-image:url(img/straw.webp);background-position:62% 50%}
+html[data-st=prep] .top.top{background-image:linear-gradient(180deg,rgba(10,50,26,.78) 0%,rgba(14,70,36,.62) 55%,rgba(10,50,26,.82) 100%),url(img/prep.webp)}
+html[data-st=young] .top.top{background-image:linear-gradient(180deg,rgba(10,50,26,.78) 0%,rgba(14,70,36,.62) 55%,rgba(10,50,26,.82) 100%),url(img/young.webp)}
+html[data-st=green] .top.top{background-image:linear-gradient(180deg,rgba(10,50,26,.78) 0%,rgba(14,70,36,.62) 55%,rgba(10,50,26,.82) 100%),url(img/drone.webp)}
+html[data-st=harvest] .top.top{background-image:linear-gradient(180deg,rgba(10,50,26,.78) 0%,rgba(14,70,36,.62) 55%,rgba(10,50,26,.82) 100%),url(img/harvest.webp)}
+html[data-st=rest] .top.top{background-image:linear-gradient(180deg,rgba(10,50,26,.78) 0%,rgba(14,70,36,.62) 55%,rgba(10,50,26,.82) 100%),url(img/straw.webp)}
+#czsp .zstage{display:none;margin:16px 0 0;font-family:Sarabun,sans-serif;font-size:16px;font-weight:600;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:czUp calc(var(--k)*.6s) ease-out calc(var(--k)*1.1s) both}
+html[data-sts=d] #czsp .zstage{display:inline-block}
+html[data-sts=d] #czsp .zpills{display:none}
 </style>
 </head>
 <body>
+<script>/* ภาพตามช่วงข้าว: ใช้วันปลูก/วันเก็บเกี่ยวของฤดูที่เลือกอยู่ ถ้ายังไม่มีใช้เดือนปัจจุบันของนาปี */(function(){var d=document.documentElement,st="",age=-1,src="m",now=new Date();now.setHours(0,0,0,0);try{var D=JSON.parse(localStorage.getItem("smudna.v1")||"null"),ss=D&&D.seasons||[],a=null;for(var i=0;i<ss.length;i++)if(ss[i].id==D.active)a=ss[i];a=a||ss[ss.length-1];var pl=a&&a.plan||{};if(pl.plant&&pl.harvest){var P=new Date(pl.plant+"T00:00:00"),H=new Date(pl.harvest+"T00:00:00"),x=Math.round((now-P)/864e5),y=Math.round((H-now)/864e5);if(!isNaN(x)&&!isNaN(y)){src="d";age=x;st=x<0?(x<-45?"rest":"prep"):x<30?"young":y>30?"green":y>5?"ripe":y>=-20?"harvest":"rest"}}}catch(e){}if(!st){var m=now.getMonth()+1;st=m<=4?"rest":m<=6?"prep":m==7?"young":m<=9?"green":m==10?"ripe":"harvest"}d.dataset.st=st;d.dataset.sts=src;window.czStage={st:st,age:age,src:src}})()</script>
 <script>(function(){var d=document.documentElement;try{if(sessionStorage.getItem("smudna.sp"))d.classList.add("czsp-no");else{sessionStorage.setItem("smudna.sp","1");if(localStorage.getItem("smudna.sp1"))d.classList.add("czsp-q")}}catch(e){}})()</script>
 <div id="czsp" aria-hidden="true"><div class="zbg"></div><div class="zsun"></div><div class="zsh"></div>
 <i class="zp"></i><i class="zp"></i><i class="zp"></i><i class="zp"></i><i class="zp"></i><i class="zp"></i>
 <div class="zmid"><div class="zlogo"><img src="icon-192.png" alt=""></div><h1>สมุดนาข้าว</h1><p class="ztag">จดง่าย รู้ต้นทุนจริง</p>
-<div class="zpills"><span>รู้ต้นทุนต่อไร่</span><span>ภาพแปลงทั้งรอบ</span><span>พร้อมตรวจข้าวยั่งยืน</span></div></div>
+<div class="zstage" id="czspst"></div><div class="zpills"><span>รู้ต้นทุนต่อไร่</span><span>ภาพแปลงทั้งรอบ</span><span>พร้อมตรวจข้าวยั่งยืน</span></div></div>
 <div class="zfoot"><div class="zbar"><i></i></div><div class="zby">CLIMATE ADVISORY SERVICES</div><div class="zskip">แตะเพื่อเข้าแอป</div></div></div>
-<script>(function(){var d=document.documentElement,s=document.getElementById("czsp");if(!s)return;if(d.classList.contains("czsp-no")){s.remove();return}
+<script>(function(){var d=document.documentElement,s=document.getElementById("czsp");if(!s)return;try{var c=window.czStage,N={prep:"ช่วงเตรียมดิน",young:"ช่วงต้นข้าวเล็ก",green:"ช่วงข้าวแตกกอ",ripe:"ช่วงข้าวออกรวง",harvest:"ช่วงเก็บเกี่ยว",rest:"ช่วงพักนา"},e=document.getElementById("czspst");if(c&&c.src=="d"&&e)e.textContent="🌾 "+(c.st=="green"&&c.age>=60?"ช่วงข้าวตั้งท้อง":N[c.st])+(c.age>=0&&c.st!="rest"&&c.age<200?" · ข้าวอายุ "+c.age+" วัน":"")}catch(x){}if(d.classList.contains("czsp-no")){s.remove();return}
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,q=d.classList.contains("czsp-q"),min=rm?900:q?1500:3000,t0=Date.now(),done=0,ld=0;
 function go(){if(done)return;done=1;s.classList.add("out");try{localStorage.setItem("smudna.sp1","1")}catch(e){}setTimeout(function(){s.remove()},600)}
 function chk(){if(ld&&Date.now()-t0>=min)go()}
@@ -432,7 +446,7 @@ function czObOpen(intro){let o=document.getElementById("czob");if(!o){o=document
 function czObClose(){const o=document.getElementById("czob");o&&o.classList.remove("open");document.documentElement.classList.remove("czlock");try{localStorage.setItem("smudna.ob","1")}catch(e){}}
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-czob]")){czObOpen();return}if(!t.closest("#czob"))return;if(t.closest("[data-czobgo]")){czObIntro=!1;czObRender();return}const dv=t.closest("[data-czdev]");if(dv){czObDev=dv.dataset.czdev;czObRender();return}if(t.closest("[data-czobx]")){czObClose();return}if(t.closest("[data-czobprev]")){czObStep=Math.max(0,czObStep-1);czObRender();return}if(t.closest("[data-czobnext]")){if(czObStep>=2){czObClose();return}czObStep++;czObRender()}});
 (function(){let seen=null;try{seen=localStorage.getItem("smudna.ob")}catch(e){seen="1"}if(!seen)setTimeout(()=>czObOpen(!0),300)})();
-const czVer="6 ธ.ค. 69 · 08:00",czOA="https://line.me/R/oaMessage/%40311nnhpb";
+const czVer="6 ธ.ค. 69 · 08:30",czOA="https://line.me/R/oaMessage/%40311nnhpb";
 function czAid(){let a=null;try{a=localStorage.getItem("smudna.aid")}catch(x){}if(!a){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";a="";const r=new Uint8Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*256);r.forEach(v=>a+=c[v%c.length]);try{localStorage.setItem("smudna.aid",a)}catch(x){}}return a}
 function czDev(){return czEnv.ios?"iPhone":czEnv.android?"Android":"อื่นๆ"}
 function czMon(d){if(!d)return"";const m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],p=String(d).split("-");return p.length<2?"":`${m[+p[1]-1]} ${String(+p[0]+543).slice(-2)}`}
