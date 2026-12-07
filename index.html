@@ -467,7 +467,7 @@ function czObOpen(intro){let o=document.getElementById("czob");if(!o){o=document
 function czObClose(){const o=document.getElementById("czob");o&&o.classList.remove("open");document.documentElement.classList.remove("czlock");try{localStorage.setItem("smudna.ob","1")}catch(e){}}
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-czob]")){czObOpen();return}if(!t.closest("#czob"))return;if(t.closest("[data-czobgo]")){czObIntro=!1;czObRender();return}const dv=t.closest("[data-czdev]");if(dv){czObDev=dv.dataset.czdev;czObRender();return}if(t.closest("[data-czobx]")){czObClose();return}if(t.closest("[data-czobprev]")){czObStep=Math.max(0,czObStep-1);czObRender();return}if(t.closest("[data-czobnext]")){if(czObStep>=2){czObClose();return}czObStep++;czObRender()}});
 (function(){let seen=null;try{seen=localStorage.getItem("smudna.ob")}catch(e){seen="1"}if(!seen)setTimeout(()=>czObOpen(!0),300)})();
-const czVer="7 ธ.ค. 69 · 10:45";window.czVerShow=czVer,czOA="https://line.me/R/oaMessage/%40311nnhpb";
+const czVer="7 ธ.ค. 69 · 11:00";window.czVerShow=czVer,czOA="https://line.me/R/oaMessage/%40311nnhpb";
 function czAid(){let a=null;try{a=localStorage.getItem("smudna.aid")}catch(x){}if(!a){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";a="";const r=new Uint8Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*256);r.forEach(v=>a+=c[v%c.length]);try{localStorage.setItem("smudna.aid",a)}catch(x){}}return a}
 function czDev(){return czEnv.ios?"iPhone":czEnv.android?"Android":"อื่นๆ"}
 function czMon(d){if(!d)return"";const m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],p=String(d).split("-");return p.length<2?"":`${m[+p[1]-1]} ${String(+p[0]+543).slice(-2)}`}
@@ -870,13 +870,13 @@ async function openPicker(form){
 
 /* ---------- เลือกดูภาพดาวเทียม ---------- */
 function openSat(la,ln,name){const d=new Date(),iso=x=>x.toISOString().slice(0,10),from=new Date(d-6*864e5);
- const cop=l=>`https://browser.dataspace.copernicus.eu/?zoom=16&lat=${la}&lng=${ln}&themeId=DEFAULT-THEME&datasetId=S2_L2A_CDAS&layerId=${l}`,
+ const cop=l=>`https://browser.dataspace.copernicus.eu/?zoom=15&lat=${la}&lng=${ln}&themeId=DEFAULT-THEME&datasetId=S2_L2A_CDAS&layerId=${l}`,
   gm=`https://www.google.com/maps/search/?api=1&query=${la},${ln}`,
   fire=`https://firms.modaps.eosdis.nasa.gov/map/#d:${iso(from)}..${iso(d)};@${ln},${la},13.0z`;
  const T=[["1_TRUE_COLOR","🛰","ภาพจริง","สีเหมือนตาเห็น"],["3_NDVI","🌱","ความเขียวของข้าว","เขียวเข้ม = ข้าวงาม · จาง = ข้าวโทรม/ดินโล่ง"],["5-MOISTURE-INDEX1","💧","น้ำ/ความชื้นในนา","น้ำเงิน = ชื้น มีน้ำ · ส้มแดง = แห้ง"],["6-SWIR","⬛","รอยเผา","เขียว = มีพืช · ดำคล้ำ = เพิ่งเผา"]];
  const o=document.createElement("div");o.className="czsat";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
  o.innerHTML=`<div class="box"><h2>🛰 ดูนาจากดาวเทียม</h2><p class="sub">${name?esc(name)+" · ":""}${la.toFixed(5)}, ${ln.toFixed(5)}</p>
- <div class="czsg"><b>ภาพล่าสุด ทุก ~5 วัน</b><span>Sentinel-2 · แปลงอยู่กลางจอ · กด ‹ › มุมซ้ายบนเพื่อเลื่อนวัน</span></div>
+ <div class="czsg"><b>ภาพล่าสุด ทุก ~5 วัน</b><span>Sentinel-2 ละเอียด 10 ม. (ภาพจะแตกเป็นตารางถ้าซูมใกล้เกิน) · แปลงอยู่กลางจอ</span></div>
  <div class="czst4">${T.map(([id,ic,t,h])=>`<a href="${cop(id)}" target="_blank" rel="noopener"><span class="i">${ic}</span><b>${t}</b><span>${h}</span></a>`).join("")}</div>
  <p class="note">ครั้งแรกจะมีหน้าต่างภาษาอังกฤษ ให้กด <b>Use anonymously</b> แล้วกด <b>Remind me later</b> · หน้าฝนภาพมักมีเมฆ ให้เลื่อนไปวันอื่น</p>
  <a class="op" href="${gm}" target="_blank" rel="noopener"><span class="i">📍</span><div><b>ภาพละเอียดสูง + นำทางไปแปลง</b><span>Google Maps มีหมุดแดงที่แปลง กดชั้นแผนที่เลือก "ดาวเทียม" เห็นคันนาชัด (ภาพอาจเก่า)</span></div></a>
