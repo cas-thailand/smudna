@@ -467,7 +467,7 @@ function czObOpen(intro){let o=document.getElementById("czob");if(!o){o=document
 function czObClose(){const o=document.getElementById("czob");o&&o.classList.remove("open");document.documentElement.classList.remove("czlock");try{localStorage.setItem("smudna.ob","1")}catch(e){}}
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-czob]")){czObOpen();return}if(!t.closest("#czob"))return;if(t.closest("[data-czobgo]")){czObIntro=!1;czObRender();return}const dv=t.closest("[data-czdev]");if(dv){czObDev=dv.dataset.czdev;czObRender();return}if(t.closest("[data-czobx]")){czObClose();return}if(t.closest("[data-czobprev]")){czObStep=Math.max(0,czObStep-1);czObRender();return}if(t.closest("[data-czobnext]")){if(czObStep>=2){czObClose();return}czObStep++;czObRender()}});
 (function(){let seen=null;try{seen=localStorage.getItem("smudna.ob")}catch(e){seen="1"}if(!seen)setTimeout(()=>czObOpen(!0),300)})();
-const czVer="7 ธ.ค. 69 · 08:19 น.";window.czVerShow=czVer,czOA="https://line.me/R/oaMessage/%40311nnhpb";
+const czVer="7 ธ.ค. 69 · 11:15 น.";window.czVerShow=czVer,czOA="https://line.me/R/oaMessage/%40311nnhpb";
 function czAid(){let a=null;try{a=localStorage.getItem("smudna.aid")}catch(x){}if(!a){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";a="";const r=new Uint8Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*256);r.forEach(v=>a+=c[v%c.length]);try{localStorage.setItem("smudna.aid",a)}catch(x){}}return a}
 function czDev(){return czEnv.ios?"iPhone":czEnv.android?"Android":"อื่นๆ"}
 function czMon(d){if(!d)return"";const m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],p=String(d).split("-");return p.length<2?"":`${m[+p[1]-1]} ${String(+p[0]+543).slice(-2)}`}
@@ -816,7 +816,7 @@ document.addEventListener("click",e=>{const t=e.target;
 .czsky b{display:block;font-size:17px}.czsky span{display:block;font-size:14px;opacity:.75}
 .czsky::after{content:"›";margin-left:auto;font-size:26px;opacity:.6}
 .czsat .czsg b{display:block;font-size:17px}.czsat .czsg span{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
-.czst4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.czst4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .czst4 a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:10px;min-height:92px;background:var(--card)}
 .czst4 a .i{font-size:24px;line-height:1}.czst4 a b{font-size:15px}.czst4 a span:last-child{font-size:12.5px;color:var(--mute);line-height:1.35}
 .czst4 a:active{transform:scale(.98)}
@@ -872,7 +872,7 @@ async function openPicker(form){
 function openSat(la,ln,name){const d=new Date(),iso=x=>x.toISOString().slice(0,10),from=new Date(d-6*864e5);
  const cop=l=>`https://browser.dataspace.copernicus.eu/?zoom=15&lat=${la}&lng=${ln}&themeId=DEFAULT-THEME&datasetId=S2_L2A_CDAS&layerId=${l}`,
   gm=`https://www.google.com/maps/search/?api=1&query=${la},${ln}`,
-  fire=`https://firms.modaps.eosdis.nasa.gov/map/#d:${iso(from)}..${iso(d)};@${ln},${la},13.0z`;
+  fire=`https://firms.modaps.eosdis.nasa.gov/map/#d:${iso(from)}..${iso(d)};@${ln},${la},13.0z`;const from30=new Date(d-29*864e5),fire30=`https://firms.modaps.eosdis.nasa.gov/map/#d:${iso(from30)}..${iso(d)};@${ln},${la},13.0z`;
  const T=[["1_TRUE_COLOR","🛰","ภาพจริง","สีเหมือนตาเห็น"],["3_NDVI","🌱","ความเขียวของข้าว","เขียวเข้ม = ข้าวงาม · จาง = ข้าวโทรม/ดินโล่ง"],["5-MOISTURE-INDEX1","💧","น้ำ/ความชื้นในนา","น้ำเงิน = ชื้น มีน้ำ · ส้มแดง = แห้ง"],["6-SWIR","⬛","รอยเผา","เขียว = มีพืช · ดำคล้ำ = เพิ่งเผา หรือแหล่งน้ำ (เทียบกับภาพจริง)"]];
  const o=document.createElement("div");o.className="czsat";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");
  o.innerHTML=`<div class="box"><h2>🛰 ดูนาจากดาวเทียม</h2><p class="sub">${name?esc(name)+" · ":""}${la.toFixed(5)}, ${ln.toFixed(5)}</p>
@@ -880,7 +880,7 @@ function openSat(la,ln,name){const d=new Date(),iso=x=>x.toISOString().slice(0,1
  <div class="czst4">${T.map(([id,ic,t,h])=>`<a href="${cop(id)}" target="_blank" rel="noopener"><span class="i">${ic}</span><b>${t}</b><span>${h}</span></a>`).join("")}</div>
  <p class="note">ครั้งแรกจะมีหน้าต่างภาษาอังกฤษ ให้กด <b>Use anonymously</b> แล้วกด <b>Remind me later</b> · หน้าฝนภาพมักมีเมฆ ให้เลื่อนไปวันอื่น</p>
  <a class="op" href="${gm}" target="_blank" rel="noopener"><span class="i">📍</span><div><b>ภาพละเอียดสูง + นำทางไปแปลง</b><span>Google Maps มีหมุดแดงที่แปลง กดชั้นแผนที่เลือก "ดาวเทียม" เห็นคันนาชัด (ภาพอาจเก่า)</span></div></a>
- <a class="op" href="${fire}" target="_blank" rel="noopener"><span class="i">🔥</span><div><b>จุดไฟใกล้แปลง 7 วันล่าสุด</b><span>NASA FIRMS จุดแดง = ความร้อนที่ดาวเทียมจับได้ (จุดละราว 375 ม.)</span></div></a>
+ <div class="czsg" style="margin-top:4px"><b>🔥 จุดไฟใกล้แปลง (NASA FIRMS)</b><span>จุดแดง = ความร้อนที่ดาวเทียมจับได้ จุดละราว 375 ม. ข้อมูลช้ากว่าจริงราว 3 ชม. · ไฟที่ดับเร็วอาจตรวจไม่พบ ให้ดู "รอยเผา" ประกอบ</span></div><div class="czst4"><a href="${fire}" target="_blank" rel="noopener"><span class="i">🔥</span><b>7 วันล่าสุด</b><span>ดูว่ามีการเผาช่วงนี้ไหม</span></a><a href="${fire30}" target="_blank" rel="noopener"><span class="i">📅</span><b>30 วันล่าสุด</b><span>ดูย้อนทั้งเดือน เช่น ช่วงหลังเก็บเกี่ยว</span></a></div>
  <button type="button" class="btn ghost block" data-x>ปิด</button></div>`;
  document.body.append(o);o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-x]"))o.remove()})}
 
