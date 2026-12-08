@@ -2,7 +2,18 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<script>(function(){try{var u=navigator.userAgent||"",L=/\bLine\//i.test(u),has=/[?&]openExternalBrowser=1/.test(location.search);if(L&&!has){var q=location.search?location.search+"&":"?";location.replace(location.pathname+q+"openExternalBrowser=1"+location.hash)}else if(!L&&has&&history.replaceState){var r=location.search.replace(/([?&])openExternalBrowser=1(&|$)/,function(m,a,b){return b?a:""}).replace(/[?&]$/,"");history.replaceState(null,"",location.pathname+r+location.hash)}}catch(e){}})()</script>
+<script>(function(){try{var u=navigator.userAgent||"",L=/\bLine\//i.test(u),has=/[?&]openExternalBrowser=1/.test(location.search);window.czFromLine=!L&&has;if(L&&!has){var q=location.search?location.search+"&":"?";location.replace(location.pathname+q+"openExternalBrowser=1"+location.hash)}else if(!L&&has&&history.replaceState){var r=location.search.replace(/([?&])openExternalBrowser=1(&|$)/,function(m,a,b){return b?a:""}).replace(/[?&]$/,"");history.replaceState(null,"",location.pathname+r+location.hash)}}catch(e){}})()</script>
+<script>/* นับจำนวนผู้เข้าแอปด้วย GoatCounter: ไม่ใช้คุกกี้ ไม่เก็บชื่อหรือข้อมูลที่กรอก นับเฉพาะเมื่อเปิดจากเว็บจริง */
+(function(){try{var GC="smudna";if(location.hostname!=="cas-thailand.github.io"||/\bLine\//i.test(navigator.userAgent||""))return;
+var fd=/field/.test(location.pathname),sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,
+src=sa?"icon":(window.czFromLine?"line":"web"),base=(fd?"/field-":"/app-");
+var q=[];window.czGc=function(ev){var o={path:base+"ev-"+ev,title:ev,event:true};window.goatcounter&&goatcounter.count?goatcounter.count(o):q.push(o)};
+window.goatcounter={no_onload:true};
+var s=document.createElement("script");s.async=true;s.src="https://gc.zgo.at/count.js";s.setAttribute("data-goatcounter","https://"+GC+".goatcounter.com/count");
+s.onload=function(){try{goatcounter.count({path:base+src,title:(fd?"ภาคสนาม":"สมุดนาข้าว")+" · "+({icon:"ไอคอนหน้าจอ",line:"จาก LINE",web:"เบราว์เซอร์"})[src]});
+var k="smudna.fd.gcdev";if(!localStorage.getItem(k)){localStorage.setItem(k,"1");goatcounter.count({path:base+"ev-new-device",title:"เครื่องใหม่",event:true})}
+while(q.length)goatcounter.count(q.shift())}catch(e){}};
+(document.head||document.documentElement).appendChild(s)}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -824,10 +835,10 @@ function czIosGate(f){let ok=null;try{ok=localStorage.getItem("smudna.fd.iosok")
 document.addEventListener("click",e=>{const b=e.target.closest("[data-czios]");if(!b)return;if(b.dataset.czios=="how"){czObOpen();czObStep=1;czObRender();return}try{localStorage.setItem("smudna.fd.iosok","1")}catch(x){}const o=document.getElementById("czob");o&&o.classList.remove("open");document.documentElement.classList.remove("czlock");const f=window.czIosF;window.czIosF=null;f&&setTimeout(f,150)});
 function czAct(a,v){const b=document.createElement("button");b.type="button";b.dataset.act=a;v&&(b.dataset.v=v);b.hidden=!0;document.body.appendChild(b);b.click();b.remove()}
 /* ทางเลือกจากหน้าเปิดครั้งแรก */
-function czPick(k){if(k=="start"){czAct("pickmode","basic");return}if(k=="demo"){czAct("loadSample");return}if(k=="restore"){location.hash="more";let n=0;const w=setInterval(()=>{const b=document.querySelector('#view [data-act="pastebk"]');if(b||++n>40){clearInterval(w);if(!b)return;setTimeout(()=>{const b2=document.querySelector('#view [data-act="pastebk"]');if(!b2)return;const c=b2.closest(".card")||b2;c.scrollIntoView({block:"start"});scrollBy(0,-90);c.classList.remove("czflash");void c.offsetWidth;c.classList.add("czflash");b2.focus({preventScroll:!0})},450)}},100)}}
+function czPick(k){try{window.czGc&&czGc("pick-"+k)}catch(e){}if(k=="start"){czAct("pickmode","basic");return}if(k=="demo"){czAct("loadSample");return}if(k=="restore"){location.hash="more";let n=0;const w=setInterval(()=>{const b=document.querySelector('#view [data-act="pastebk"]');if(b||++n>40){clearInterval(w);if(!b)return;setTimeout(()=>{const b2=document.querySelector('#view [data-act="pastebk"]');if(!b2)return;const c=b2.closest(".card")||b2;c.scrollIntoView({block:"start"});scrollBy(0,-90);c.classList.remove("czflash");void c.offsetWidth;c.classList.add("czflash");b2.focus({preventScroll:!0})},450)}},100)}}
 document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-czob]")){czObOpen();return}if(!t.closest("#czob"))return;if(t.closest("[data-czobgo]")){czObIntro=!1;czObRender();return}const dv=t.closest("[data-czdev]");if(dv){czObDev=dv.dataset.czdev;czObRender();return}if(t.closest("[data-czobx]")){czObClose();return}if(t.closest("[data-czobprev]")){czObStep=Math.max(0,czObStep-1);czObRender();return}if(t.closest("[data-czobnext]")){if(czObStep>=2){czObClose();return}czObStep++;czObRender()}});
 
-const czVer="8 ธ.ค. 69 · 13:49 น.";window.czVerShow=czVer,czOA="https://line.me/R/oaMessage/%40311nnhpb";
+const czVer="8 ธ.ค. 69 · 18:13 น.";window.czVerShow=czVer,czOA="https://line.me/R/oaMessage/%40311nnhpb";
 function czAid(){let a=null;try{a=localStorage.getItem("smudna.fd.aid")}catch(x){}if(!a){const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";a="";const r=new Uint8Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(r):r.forEach((_,i)=>r[i]=Math.random()*256);r.forEach(v=>a+=c[v%c.length]);try{localStorage.setItem("smudna.fd.aid",a)}catch(x){}}return a}
 function czDev(){return czEnv.ios?"iPhone":czEnv.android?"Android":"อื่นๆ"}
 function czMon(d){if(!d)return"";const m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],p=String(d).split("-");return p.length<2?"":`${m[+p[1]-1]} ${String(+p[0]+543).slice(-2)}`}
