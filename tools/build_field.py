@@ -37,7 +37,7 @@ if before < 10 or 'xt="smudna.fd.v1"' not in s:
 # 2) หัวหน้าเว็บ
 s = sub1(s, '<meta name="apple-mobile-web-app-title" content="สมุดนาข้าว">',
          '<meta name="apple-mobile-web-app-title" content="นาข้าวภาคสนาม">')
-s = sub1(s, '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17783C">',
+s = sub1(s, '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E3F22">',
          '<link rel="manifest" href="field.webmanifest"><meta name="theme-color" content="#4A2F78">')
 s = re.sub(r"<title>[^<]*</title>", "<title>สมุดนาข้าว · ภาคสนาม</title>", s, count=1)
 # ข้ามหน้าเปิดแอปและคู่มือเกษตรกร + ใส่สไตล์ภาคสนาม
