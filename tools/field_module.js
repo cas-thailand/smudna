@@ -72,7 +72,7 @@ ${FD.tab!="g"?`<label class="fdflt">แสดง <select id="fdgf" aria-label="�
 <label class="fdb fdg fdw">📂 เปิดไฟล์สำรอง / ไฟล์เล่ม<input type="file" accept=".json,application/json" id="fdfile" hidden></label>
 <button type="button" class="fdb fdg fdw" data-fd="csv">📊 ส่งออกตารางรายชื่อและแปลง (Excel)</button>
 <p class="fdnote">รหัสออกตามเอกสารออกแบบเฟส 2: กลุ่ม G-จังหวัด-ลำดับ · เกษตรกร CAS-จังหวัด-ลำดับ · แปลง รหัสเกษตรกร-P ลำดับ · รอบนา รหัสแปลง-ปี W(นาปี)/D(นาปรัง) · ใช้เครื่องนี้เป็นเครื่องหลักออกรหัส ไม่เก็บเลขบัตรประชาชน</p></div>
-<p class="fdnote" style="text-align:center">แอปรุ่น ${window.czVerShow||""} · <a href="./">แอปเกษตรกร (จดนาของตัวเอง) ›</a></p></div></div>`}
+<p class="fdnote" style="text-align:center">แอปรุ่น ${window.czVerShow||""}${czNcTag()} · <a href="./">แอปเกษตรกร (จดนาของตัวเอง) ›</a></p></div></div>`}
 w.innerHTML=h;const q=w.querySelector("#fdq");if(q){q.oninput=()=>{FD.q=q.value;fdResR()};fdResR()}const gf=w.querySelector("#fdgf");gf&&(gf.onchange=()=>{FD.gf=gf.value;fdR()});const fi=w.querySelector("#fdfile");fi&&(fi.onchange=()=>{const f=fi.files&&fi.files[0];fi.value="";f&&fdImport(f)});V||w.scrollTop}
 function fdResR(){const w=document.getElementById("fdhome"),r2=w&&w.querySelector("#fdres"),m=w&&w.querySelector("#fdmain");if(!r2)return;const q=FD.q.trim();if(!q){r2.innerHTML="";m.style.display="";return}const R=fdSearch(fdDir(),q);m.style.display="none";
 r2.innerHTML=`<div class="fdrh">${R.length?`พบ ${R.length} รายการ`:"ไม่พบ"} สำหรับ "${me(q)}"</div>${R.map(fdItem).join("")}${R.length?"":'<p class="fdmt">ลองพิมพ์รหัสบางส่วน เช่น 00012 หรือชื่อเล่น เบอร์โทร 3 ตัวขึ้นไป หรือชื่อหมู่บ้าน</p>'}`}
