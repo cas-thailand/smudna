@@ -71,3 +71,8 @@
 #fdtoast.on{opacity:1;transform:translate(-50%,0)}#fdtoast.ok{background:#1E6F41}
 #fdhome a{color:var(--fd2)}
 @media (prefers-reduced-motion:reduce){#fdtoast{transition:none}}
+
+/* อำเภอ/ตำบลจากรายการ */
+.fdi[hidden]{display:none!important}
+.fdi.fdadmt{margin-top:6px}
+select.fdi:disabled{opacity:.6}

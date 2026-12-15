@@ -1,6 +1,6 @@
 # รายการสิ่งที่ต้องทำก่อนนำ "สมุดนาข้าว" ขึ้น Google Play และ App Store
 
-ฉบับ 7 ธ.ค. 2569 · จัดทำโดย Claude สำหรับ CAS และผู้รับจ้าง (MindOra)
+ฉบับ 7 ธ.ค. 2569 (ปรับ 15 ธ.ค. 2569: เพิ่มข้อ 3.10–3.11) · จัดทำโดย Claude สำหรับ CAS และผู้รับจ้าง (MindOra)
 สถานะแอปต้นแบบ: รุ่นเว็บที่ cas-thailand.github.io/smudna (เฟส 1 เก็บข้อมูลในเครื่อง ไม่มีเซิร์ฟเวอร์)
 
 สัญลักษณ์ผู้ทำ: 👤 CAS · 🛠 ผู้รับจ้าง · ⚖️ ที่ปรึกษากฎหมาย
@@ -42,12 +42,15 @@
 | 3.7 | ข้อมูลและรูปในเครื่อง | เก็บใน localStorage / IndexedDB | ตรวจว่าไม่หายเมื่ออัปเดตแอป ควรย้ายรูปไปเก็บด้วย Filesystem และเพิ่มการสำรองที่รวมรูป |
 | 3.8 | การเปิดลิงก์ภายนอก (LINE OA, ดาวเทียม, FIRMS) | ต้องเปิดในเบราว์เซอร์ของเครื่อง | ใช้ @capacitor/browser หรือ App.openUrl |
 | 3.9 | ไอคอน หน้าเปิดแอป (splash) ไอคอนแบบปรับรูปได้ของ Android | — | ทำจากโลโก้ CAS ตามขนาดที่สโตร์กำหนด |
+| 3.10 | **แจ้งเตือนงานตามปฏิทินนา** (เพิ่ม 15 ธ.ค. 2569) เช่น "อีก 3 วันถึงช่วงใส่ปุ๋ยครั้งที่ 2" "ใกล้ช่วงระบายน้ำก่อนเกี่ยว" "ถึงเวลาถ่ายภาพหลักฐานนาไม่เผา" | เว็บแจ้งเตือนตอนปิดแอปไม่ได้จริง (iOS ทำได้เฉพาะเว็บที่ติดตั้งบนหน้าจอ และไม่แน่นอน) | ใช้ @capacitor/local-notifications ตั้งเวลาแจ้งเตือนในเครื่องจากวันที่ในปฏิทินนาของแต่ละรอบ (ไม่ต้องมีเซิร์ฟเวอร์) ตั้งใหม่ทุกครั้งที่แก้วันปลูก/ยืนยันวันออกดอก มีสวิตช์เปิด-ปิดในหน้า ข้อมูลของฉัน ใช้น้ำเสียงชวนทำ ไม่ตำหนิว่าเลยกำหนด และไม่เกินวันละ 1 ครั้ง |
+| 3.11 | เดินรอบแปลงด้วย GPS (เพิ่ม 15 ธ.ค. 2569) | ใช้ watchPosition และ Wake Lock ของเบราว์เซอร์ | ใช้ @capacitor/geolocation (watchPosition) และปลั๊กอินกันจอดับ เช่น @capacitor-community/keep-awake ทดสอบเดินจริงทั้ง iOS และ Android |
 
 ### ข้อความขอสิทธิ์ที่ต้องใส่ (ภาษาไทย อธิบายเหตุผลให้ชัด)
 
 - iOS `Info.plist`: `NSCameraUsageDescription`, `NSLocationWhenInUseUsageDescription`, `NSMicrophoneUsageDescription`, `NSSpeechRecognitionUsageDescription`, `NSPhotoLibraryAddUsageDescription` (บันทึกภาพลงคลังภาพ)
-- Android `AndroidManifest.xml`: `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `RECORD_AUDIO`
-- ขอสิทธิ์ตอนผู้ใช้กดใช้ฟีเจอร์นั้นครั้งแรก ไม่ขอทั้งหมดตอนเปิดแอป
+- Android `AndroidManifest.xml`: `CAMERA`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `RECORD_AUDIO`, `POST_NOTIFICATIONS` (Android 13 ขึ้นไป), `SCHEDULE_EXACT_ALARM` เฉพาะถ้าต้องการเวลาเตือนแม่นยำ
+- iOS: ขอสิทธิ์แจ้งเตือนผ่าน UNUserNotificationCenter (ปลั๊กอิน local-notifications จัดการให้) ไม่ต้องเพิ่มคีย์ใน Info.plist
+- ขอสิทธิ์ตอนผู้ใช้กดใช้ฟีเจอร์นั้นครั้งแรก ไม่ขอทั้งหมดตอนเปิดแอป (แจ้งเตือน: ขอหลังผู้ใช้ตั้งวันปลูกเสร็จ)
 
 ## 4. เอกสารนโยบายและแบบฟอร์มของสโตร์
 

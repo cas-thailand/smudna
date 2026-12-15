@@ -103,9 +103,9 @@ ${nw?`<label class="fdl">รูปแบบสมุด</label><div class="fdseg
 function fdV(id){const x=document.getElementById(id);return x?x.value.trim():""}
 function fdErr(m){const x=document.getElementById("fd_err");x&&(x.innerHTML=`<div class="fdwarn">${m}</div>`,x.scrollIntoView({block:"center",behavior:"smooth"}))}
 function fdSaveG(id){const D=fdDir(),name=fdV("fg_name"),pc=fdV("fg_pc");if(!name)return fdErr("ใส่ชื่อกลุ่มก่อน");if(!pc)return fdErr("เลือกจังหวัดก่อน");if(!id&&D.groups.some(g=>fdNorm(g.name)==fdNorm(name)&&g.pc==pc))return fdErr("มีกลุ่มชื่อนี้ในจังหวัดนี้แล้ว ค้นหาจากหน้ารายชื่อได้");
-let g=D.groups.find(x=>x.id==id);if(!g){g={id:"g"+_t()+_t(),code:fdNext(D,"G",pc),at:ye()};D.groups.push(g)}Object.assign(g,{name,pc,amp:fdV("fg_amp"),tam:fdV("fg_tam"),vil:fdV("fg_vil"),lead:fdV("fg_lead"),phone:fdV("fg_phone"),note:fdV("fg_note")});D.rec.pc=pc;fdDirPut(D);fdMsg(`บันทึกกลุ่ม ${g.code} แล้ว`,1);fdShow({g:g.id})}
+let g=D.groups.find(x=>x.id==id);if(!g){g={id:"g"+_t()+_t(),code:fdNext(D,"G",pc),at:ye()};D.groups.push(g)}Object.assign(g,fdAdmC(pc,fdV("fg_amp"),fdV("fg_tam")),{name,pc,amp:fdV("fg_amp"),tam:fdV("fg_tam"),vil:fdV("fg_vil"),lead:fdV("fg_lead"),phone:fdV("fg_phone"),note:fdV("fg_note")});D.rec.pc=pc;fdDirPut(D);fdMsg(`บันทึกกลุ่ม ${g.code} แล้ว`,1);fdShow({g:g.id})}
 function fdSaveF(id){const D=fdDir(),name=fdV("ff_name"),pc=fdV("ff_pc"),phone=fdV("ff_phone");if(!name)return fdErr("ใส่ชื่อเกษตรกรก่อน");if(!pc)return fdErr("เลือกจังหวัดที่อยู่ก่อน");if(phone&&fdDig(phone).length<9)return fdErr("เบอร์โทรไม่ครบ ตรวจอีกครั้ง หรือเว้นว่างไว้");
-const v={name,nick:fdV("ff_nick"),phone,gid:fdV("ff_gid"),pc,amp:fdV("ff_amp"),tam:fdV("ff_tam"),vil:fdV("ff_vil")};
+const v={name,nick:fdV("ff_nick"),phone,gid:fdV("ff_gid"),pc,amp:fdV("ff_amp"),tam:fdV("ff_tam"),vil:fdV("ff_vil"),...fdAdmC(pc,fdV("ff_amp"),fdV("ff_tam"))};
 if(id){const f=D.farmers.find(x=>x.id==id);if(!f)return;Object.assign(f,v);fdDirPut(D);if(id==fdCur()){ee.profile.name=name;ee.profile.region=fdReg(pc);t()}else fdBookGet(id).then(B=>{if(B){B.profile=B.profile||{};B.profile.name=name;return fdBookPut(id,B)}}).catch(()=>{});fdMsg("บันทึกแล้ว",1);fdShow({f:id});return}
 const dup=D.farmers.find(f=>fdNorm(f.name)==fdNorm(name)||(phone&&fdDig(f.phone)==fdDig(phone)));const go=()=>{const m=(document.querySelector('input[name="ff_mode"]:checked')||{}).value||"cert";FD.pend=Object.assign(v,{mode:m});fdCsOpen(null)};
 dup?fdAsk(`มี <b>${me(dup.name)}</b> (${me(dup.code)}${dup.phone?" · "+me(dup.phone):""}) อยู่แล้ว เป็นคนเดียวกันหรือไม่? ถ้าใช่ ให้กดยกเลิกแล้วเปิดสมุดของรายเดิม`,go,"คนละคน เพิ่มใหม่"):go()}
@@ -159,8 +159,8 @@ else{const B=J.data||J;if(!B||!Array.isArray(B.seasons))return void fdMsg("ไ�
 fdDirPut(D);const m2=`เปิดไฟล์แล้ว · เพิ่ม ${add} ราย · แทนที่ ${rep} ราย`;if(FD.mine&&FD.rep.has(FD.mine)){const B=await fdBookGet(FD.mine).catch(()=>null);FD.mine="";B&&localStorage.setItem(xt,JSON.stringify(B));sessionStorage.setItem("smudna.fd.msg",m2);location.hash="field";location.reload();return}fdMsg(m2,1);fdShow()};
 const n2=J.format=="smudna-field"?(J.dir&&J.dir.farmers||[]).filter(f=>D.farmers.some(x=>x.id==f.id||x.code==f.code)).length:J.farmer&&D.farmers.some(x=>x.id==J.farmer.id||x.code==J.farmer.code)?1:0;
 n2?fdAsk(`ในไฟล์มี ${n2} รายที่มีอยู่ในเครื่องแล้ว ข้อมูลในเครื่องของรายเหล่านี้จะถูกแทนที่ด้วยข้อมูลในไฟล์`,go,"แทนที่และเปิดไฟล์"):go()}
-function fdCsv(gid){const D=fdDir(),q=v=>{v=String(v??"");return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v},H=["รหัสกลุ่ม","ชื่อกลุ่ม","รหัสเกษตรกร","ชื่อ นามสกุล","ชื่อเล่น","เบอร์โทร","จังหวัด","อำเภอ","ตำบล","หมู่บ้าน","รหัสแปลง","ชื่อแปลง","ไร่","ระบบน้ำ","ละติจูด","ลองจิจูด","พันธุ์","รอบล่าสุด","รหัสรอบนา","จำนวนบันทึก","ยินยอมเมื่อ","วิธียืนยัน"],R=[H];
-D.farmers.filter(f=>!gid||f.gid==gid).sort((a2,b2)=>a2.code.localeCompare(b2.code)).forEach(f=>{const g=D.groups.find(x=>x.id==f.gid)||{},c=f.consent||{},base=[g.code||"",g.name||"",f.code,f.name,f.nick||"",f.phone||"",fdPvN(f.pc),f.amp||"",f.tam||"",f.vil||""],tail=[f.nE||0,c.at?String(c.at).slice(0,10):"",c.method?c.method=="voice"?"เสียง":"ลายเซ็น":""],P=f.plots||[];
+function fdCsv(gid){const D=fdDir(),q=v=>{v=String(v??"");return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v},H=["รหัสกลุ่ม","ชื่อกลุ่ม","รหัสเกษตรกร","ชื่อ นามสกุล","ชื่อเล่น","เบอร์โทร","จังหวัด","อำเภอ","ตำบล","รหัสตำบล (กรมการปกครอง)","หมู่บ้าน","รหัสแปลง","ชื่อแปลง","ไร่","ระบบน้ำ","ละติจูด","ลองจิจูด","พันธุ์","รอบล่าสุด","รหัสรอบนา","จำนวนบันทึก","ยินยอมเมื่อ","วิธียืนยัน"],R=[H];
+D.farmers.filter(f=>!gid||f.gid==gid).sort((a2,b2)=>a2.code.localeCompare(b2.code)).forEach(f=>{const g=D.groups.find(x=>x.id==f.gid)||{},c=f.consent||{},base=[g.code||"",g.name||"",f.code,f.name,f.nick||"",f.phone||"",fdPvN(f.pc),f.amp||"",f.tam||"",f.tamc||"",f.vil||""],tail=[f.nE||0,c.at?String(c.at).slice(0,10):"",c.method?c.method=="voice"?"เสียง":"ลายเซ็น":""],P=f.plots||[];
 P.length?P.forEach(p=>R.push([...base,p.code,p.name,p.rai||"",p.water||"",p.lat||"",p.lng||"",p.variety||"",p.sea||"",p.scode||"",...tail])):R.push([...base,"","","","","","","","","",...tail])});
 const g=gid&&D.groups.find(x=>x.id==gid),bl=new Blob(["﻿"+R.map(r3=>r3.map(q).join(",")).join("\r\n")],{type:"text/csv"}),nm=fdFn(`ตารางภาคสนาม_${g?g.code:"ทั้งหมด"}_${be()}.csv`),u=URL.createObjectURL(bl),a2=document.createElement("a");a2.href=u;a2.download=nm;document.body.appendChild(a2);a2.click();a2.remove();setTimeout(()=>URL.revokeObjectURL(u),5e3);fdMsg(`ส่งออก ${nm} แล้ว · มีเบอร์โทรและพิกัด เก็บไฟล์ให้ปลอดภัย`,1)}
 async function fdWithdraw(id){const D=fdDir(),f=D.farmers.find(x=>x.id==id);if(!f)return;const B=await fdBookGet(id).catch(()=>null),ids=[];B&&(B.entries||[]).forEach(x=>(x.photos||[]).forEach(p=>ids.push(p)));f.consent&&f.consent.ev&&ids.push(f.consent.ev);ids.forEach(p=>{try{l(p)}catch(x){}});await fdBookDel(id).catch(()=>{});
@@ -191,3 +191,28 @@ if(x&&x.id=="ff_gid"&&x.value){const g=fdDir().groups.find(y=>y.id==x.value),pc=
 if(fdCur()){FD.mine=fdCur();ee.nbid=FD.mine;fdSyncNow();fdBarR()}if(!fdCur()||location.hash=="#field")fdShow();
 addEventListener("hashchange",()=>{location.hash=="#field"&&fdShow()});addEventListener("pagehide",()=>{fdSyncNow()});document.addEventListener("visibilitychange",()=>{document.hidden&&fdSyncNow()});
 try{const m3=sessionStorage.getItem("smudna.fd.msg");m3&&(sessionStorage.removeItem("smudna.fd.msg"),setTimeout(()=>fdMsg(m3,1),300))}catch(x){}try{if(sessionStorage.getItem("smudna.fd.wz")){sessionStorage.removeItem("smudna.fd.wz");setTimeout(()=>{if(!ee.plots.length&&typeof czWzOpen=="function"){czWzOpen();czWz.s=1;czWzR()}},700)}}catch(x){}})();
+
+/* ---- อำเภอ / ตำบล เลือกจากรายการ (15 ธ.ค. 2569)
+   ข้อมูล data/th-admin.json จากกรมการปกครอง ผ่าน github.com/kongvut/thai-province-data (MIT, ดู third_party/)
+   ยังเก็บชื่ออำเภอ/ตำบลเป็นข้อความเหมือนเดิม และเก็บรหัสกรมการปกครองเพิ่ม (ampc 4 หลัก, tamc 6 หลัก) เมื่อชื่อตรงรายการ
+   ชื่อที่ไม่มีในรายการ (ข้อมูลเก่าหรือพิมพ์เอง) ยังใช้ได้ผ่านตัวเลือก "พิมพ์เอง" ---- */
+let FDADM=null,FDADMP=null;const FDOTH="__other";
+function fdAdmLoad(){if(FDADM)return Promise.resolve(FDADM);if(FDADMP)return FDADMP;FDADMP=fetch("data/th-admin.json").then(r=>r.ok?r.json():null).then(j=>{if(j&&j.p){const co=(a,b)=>a.localeCompare(b,"th");for(const k in j.p){j.p[k].sort((a,b)=>co(a[0],b[0]));j.p[k].forEach(a=>a[2].sort((x,y)=>co(x[0],y[0])))}FDADM=j}FDADMP=null;return FDADM}).catch(()=>{FDADMP=null;return null});return FDADMP}
+function fdAdmAmps(pc){return FDADM&&FDADM.p[pc]||[]}
+function fdAdmFind(pc,amp){return fdAdmAmps(pc).find(a=>a[0]==amp)}
+function fdAdmC(pc,amp,tam){if(!FDADM)return{};const a=fdAdmFind(pc,amp),t=a&&a[2].find(x=>x[0]==tam);return{ampc:a?String(a[1]):"",tamc:t?String(a[1]*100+t[1]):""}}
+function fdAdmWire(p){const pcS=document.getElementById(p+"_pc"),aI=document.getElementById(p+"_amp"),tI=document.getElementById(p+"_tam");if(!FDADM||!pcS||!aI||!tI||aI.dataset.adm)return;aI.dataset.adm="1";
+ const mk=(inp,lv)=>{const s=document.createElement("select");s.className="fdi fdadm";s.id=inp.id+"_s";inp.parentNode.insertBefore(s,inp);const lb=document.querySelector(`label[for="${inp.id}"]`);lb&&lb.setAttribute("for",s.id);inp.placeholder="พิมพ์ชื่อ"+lv;inp.classList.add("fdadmt");inp.setAttribute("aria-label","ชื่อ"+lv+" (พิมพ์เอง)");return s};
+ const aS=mk(aI,"อำเภอ"),tS=mk(tI,"ตำบล");
+ const opts=(L,v,lv,emp)=>`<option value="">${emp}</option>${L.map(n=>`<option value="${me(n)}"${n==v?" selected":""}>${me(n)}</option>`).join("")}<option value="${FDOTH}"${v&&!L.includes(v)?" selected":""}>ไม่มีในรายการ · พิมพ์ชื่อ${lv}เอง</option>`;
+ const fillT=()=>{const a=fdAdmFind(pcS.value,aI.value);if(!a){tS.disabled=!0;tS.innerHTML=`<option value="">${aI.value?"พิมพ์ชื่อตำบลด้านล่าง":"เลือกอำเภอก่อน"}</option>`;tS.hidden=!!aI.value;tI.hidden=!aI.value;return}tS.disabled=!1;tS.hidden=!1;const L=a[2].map(x=>x[0]);tS.innerHTML=opts(L,tI.value,"ตำบล","เลือกตำบล");tI.hidden=!tI.value||L.includes(tI.value)};
+ const fillA=()=>{const L=fdAdmAmps(pcS.value).map(a=>a[0]);if(!L.length){aS.disabled=!0;aS.innerHTML='<option value="">เลือกจังหวัดก่อน</option>';aS.hidden=!1;aI.hidden=!aI.value;fillT();return}aS.disabled=!1;aS.hidden=!1;aS.innerHTML=opts(L,aI.value,"อำเภอ","เลือกอำเภอ");aI.hidden=!aI.value||L.includes(aI.value);fillT()};
+ pcS.addEventListener("change",()=>{aI.value="";tI.value="";fillA()});
+ aS.onchange=()=>{const v=aS.value;tI.value="";if(v==FDOTH){aI.value="";aI.hidden=!1;fillT();aI.focus()}else{aI.value=v;aI.hidden=!0;fillT()}};
+ tS.onchange=()=>{const v=tS.value;if(v==FDOTH){tI.value="";tI.hidden=!1;tI.focus()}else{tI.value=v;tI.hidden=!0}};
+ aI.addEventListener("input",()=>{tI.value="";fillT()});
+ if(p=="ff"){const gs=document.getElementById("ff_gid");gs&&gs.addEventListener("change",()=>{const g=fdDir().groups.find(y=>y.id==gs.value);if(g&&!aI.value&&g.pc==pcS.value&&g.amp){aI.value=g.amp;tI.value=g.tam||"";fillA()}})}
+ fillA()}
+function fdAdmInit(){if(!document.getElementById("fg_amp")&&!document.getElementById("ff_amp"))return;const go=()=>{fdAdmWire("fg");fdAdmWire("ff")};FDADM?go():fdAdmLoad().then(j=>j&&go())}
+{const r0=fdR;fdR=function(){r0.apply(this,arguments);fdAdmInit()}}
+setTimeout(()=>fdAdmLoad(),2500);
