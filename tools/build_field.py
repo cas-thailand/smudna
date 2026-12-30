@@ -42,7 +42,7 @@ s = sub1(s, '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-
 s = re.sub(r"<title>[^<]*</title>", "<title>สมุดนาข้าว · ภาคสนาม</title>", s, count=1)
 # ข้ามหน้าเปิดแอปและคู่มือเกษตรกร + ใส่สไตล์ภาคสนาม
 boot = ('<script>document.documentElement.classList.add("czsp-no","fd");'
-        'try{["smudna.fd.ob","smudna.fd.co","smudna.fd.sp1"].forEach(function(k){localStorage.getItem(k)||localStorage.setItem(k,"1")})}catch(e){}</script>')
+        'try{["smudna.fd.ob","smudna.fd.co","smudna.fd.sp1","smudna.fd.tip.add"].forEach(function(k){localStorage.getItem(k)||localStorage.setItem(k,"1")})}catch(e){}</script>')
 s = sub1(s, "</head>", f"<style id=\"fd-css\">{css}</style>\n{boot}\n</head>")
 
 # 3) แทรกโมดูลภาคสนามท้ายสคริปต์หลัก (ก่อน } ปิดบล็อกของสคริปต์ที่มี xt)
